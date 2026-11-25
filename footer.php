@@ -2,8 +2,9 @@
 		<div class="container mx-auto px-5 py-12 lg:py-16">
 			<div class="flex flex-col lg:flex-row lg:justify-between gap-10">
 				<div>
-					<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+					
 					<div class="flex items-center gap-4 mb-8">
+					<a class="flex gap-4" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 						<img
 							src="<?php echo esc_url( jxm_asset( 'images/the-luxury-home-team-logo-white.png' ) ); ?>"
 							
@@ -15,11 +16,12 @@
 							alt="<?php esc_attr_e( 'The Luxury Home Team', 'jxm' ); ?>"
 							class="h-16 w-auto"
 						>
+						</a>
 					</div>
 					<p class="text-white text-sm max-w-md mb-4">
 					South Florida's premier luxury real estate agents, guiding discerning clients through exceptional properties.
 					</p>
-					<p>Affiliated with The Luxury Home Team</p>
+					<p>Affiliated with <a href="https://luxuryhometeamfl.com/" target="_blank" class="text-white">The Luxury Home Team</a></p>
 				</div>
 
 				<div class="">
