@@ -23,4 +23,4 @@ jobs:
           remote-password: ${{ secrets.FTP_PASSWORD }}
           remote-path: "/wp-content/themes/jxm"
           sync: "full"
-          lftp-settings: "set ssl:verify-certificate no; set ftp:use-epsv no; set ftp:prefer-epsv no;"
+          ftp-options: "set ssl:verify-certificate no; set ftp:use-epsv no; set ftp:prefer-epsv no; set ftp:passive-mode true;"
