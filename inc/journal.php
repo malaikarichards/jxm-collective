@@ -28,49 +28,19 @@ function jxm_journal_url() {
 }
 
 /**
- * Article categories for the journal filter, in the design order when slugs match.
+ * Article categories for the journal filter, in name order.
  *
  * @return WP_Term[]
  */
 function jxm_journal_categories() {
-	$terms = get_categories(
+	return get_categories(
 		array(
 			'hide_empty' => false,
+			'orderby'    => 'name',
+			'order'      => 'ASC',
+			'exclude'    => array( (int) get_option( 'default_category' ) ),
 		)
 	);
-
-	$preferred = array(
-		'market-trends'            => 0,
-		'buying-guides'            => 1,
-		'design-staging'           => 2,
-		'neighborhood-spotlights'  => 3,
-		'podcast-recaps'           => 4,
-	);
-
-	$terms = array_values(
-		array_filter(
-			$terms,
-			static function ( $term ) {
-				return 'uncategorized' !== $term->slug;
-			}
-		)
-	);
-
-	usort(
-		$terms,
-		static function ( $a, $b ) use ( $preferred ) {
-			$a_index = $preferred[ $a->slug ] ?? 100;
-			$b_index = $preferred[ $b->slug ] ?? 100;
-
-			if ( $a_index === $b_index ) {
-				return strcasecmp( $a->name, $b->name );
-			}
-
-			return $a_index <=> $b_index;
-		}
-	);
-
-	return $terms;
 }
 
 /**
@@ -127,25 +97,39 @@ function jxm_journal_icon( $file, $width, $height, $alt = '' ) {
 }
 
 /**
- * Create the journal posts page and the categories from the design, once.
+ * Remove the design categories the theme inserted when they have no posts.
+ */
+function jxm_journal_remove_seeded_categories() {
+	if ( get_option( 'jxm_journal_seeded_categories_removed' ) ) {
+		return;
+	}
+
+	$slugs = array(
+		'market-trends',
+		'buying-guides',
+		'design-staging',
+		'neighborhood-spotlights',
+		'podcast-recaps',
+	);
+
+	foreach ( $slugs as $slug ) {
+		$term = get_term_by( 'slug', $slug, 'category' );
+
+		if ( $term instanceof WP_Term && 0 === (int) $term->count ) {
+			wp_delete_term( (int) $term->term_id, 'category' );
+		}
+	}
+
+	update_option( 'jxm_journal_seeded_categories_removed', 1 );
+}
+add_action( 'init', 'jxm_journal_remove_seeded_categories' );
+
+/**
+ * Create the journal posts page once, when Reading has no posts page.
  */
 function jxm_journal_install() {
 	if ( get_option( 'jxm_journal_installed' ) ) {
 		return;
-	}
-
-	$category_names = array(
-		'Market Trends',
-		'Buying Guides',
-		'Design & Staging',
-		'Neighborhood Spotlights',
-		'Podcast Recaps',
-	);
-
-	foreach ( $category_names as $name ) {
-		if ( ! term_exists( $name, 'category' ) ) {
-			wp_insert_term( $name, 'category' );
-		}
 	}
 
 	$posts_page_id = (int) get_option( 'page_for_posts' );

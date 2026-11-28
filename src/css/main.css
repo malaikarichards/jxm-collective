@@ -281,13 +281,13 @@ header .menu-item{
   align-items: center;
 }
 
-#eb-form-newsletter,
-#eb-form-newsletter .engage-hub-script-form {
+.engage-hub-form-embed,
+.engage-hub-form-embed .engage-hub-script-form {
   width: 100%;
   max-width: 24rem;
 }
 
-#eb-form-newsletter iframe {
+.engage-hub-form-embed iframe {
   width: 100% !important;
   max-width: 100%;
 }
