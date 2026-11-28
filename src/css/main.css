@@ -281,10 +281,28 @@ header .menu-item{
   align-items: center;
 }
 
+#eb-form-newsletter,
+#eb-form-newsletter .engage-hub-script-form,
 .engage-hub-form-embed,
 .engage-hub-form-embed .engage-hub-script-form {
   width: 100%;
   max-width: 24rem;
+}
+
+#eb-form-newsletter iframe {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+.valuation-form .engage-hub-form-embed,
+.valuation-form .engage-hub-form-embed .engage-hub-script-form {
+  max-width: none;
+}
+
+.valuation-form .engage-hub-form-embed iframe {
+  display: block;
+  width: 100% !important;
+  min-height: 36rem;
 }
 
 .engage-hub-form-embed iframe {
