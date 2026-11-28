@@ -17,7 +17,7 @@ jobs:
       - name: FTPS Deploy
         uses: milanmk/actions-file-deployer@master
         with:
-          remote-protocol: "ftps"
+          remote-protocol: "ftp"
           remote-host: ${{ secrets.FTP_HOST }}
           remote-user: ${{ secrets.FTP_USER }}
           remote-password: ${{ secrets.FTP_PASSWORD }}
