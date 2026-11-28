@@ -23,9 +23,10 @@ jobs:
           remote-user: ${{ secrets.FTP_USER }}
           remote-password: ${{ secrets.FTP_PASSWORD }}
           remote-path: "/wp-content/themes/jxm"
-          sync: "full"
+          sync: "delta"
           ftp-options: |
             set ssl:verify-certificate no
             set ftp:prefer-epsv no
             set ftp:passive-mode true
             set ftp:fix-pasv-address yes
+          ftp-mirror-options: "--exclude-glob src/** --exclude-glob .git/** --exclude-glob .github/** --exclude gulpfile.js --exclude package.json --exclude package-lock.json --exclude tailwind.config.js --exclude .gitignore"
