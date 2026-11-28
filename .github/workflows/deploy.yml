@@ -22,4 +22,5 @@ jobs:
           remote-user: ${{ secrets.FTP_USER }}
           remote-password: ${{ secrets.FTP_PASSWORD }}
           remote-path: "/wp-content/themes/jxm"
-          sync: "delta"
+          sync: "full"
+          lftp-settings: "set ssl:verify-certificate no; set ftp:use-epsv no; set ftp:prefer-epsv no;"
