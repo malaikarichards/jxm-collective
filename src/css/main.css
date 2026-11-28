@@ -179,6 +179,30 @@
   .listing-pagination .page-numbers.current {
     @apply bg-jxm-navy text-white border-jxm-navy;
   }
+
+  .journal-pagination .nav-links {
+    @apply flex flex-wrap items-center justify-center gap-2;
+  }
+
+  .journal-pagination .page-numbers {
+    @apply inline-flex size-10 items-center justify-center rounded-sm border border-gray-200 bg-white text-base leading-6 text-gray-600 no-underline;
+  }
+
+  .journal-pagination a.page-numbers:hover {
+    @apply border-primary text-primary;
+  }
+
+  .journal-pagination .page-numbers.current {
+    @apply border-primary bg-primary font-semibold text-white;
+  }
+
+  .journal-pagination .page-numbers.dots {
+    @apply w-auto border-0 bg-transparent px-1;
+  }
+
+  .screen-reader-text {
+    @apply sr-only;
+  }
 }
 .wp-block-buttons>.wp-block-button {
   @apply w-full sm:w-auto;

@@ -14,6 +14,7 @@ define( 'JXM_VERSION', '1.0.0' );
 require get_template_directory() . '/inc/acf-blocks.php';
 require get_template_directory() . '/inc/spark.php';
 require get_template_directory() . '/inc/listings.php';
+require get_template_directory() . '/inc/journal.php';
 
 /**
  * Theme asset URL helper.
