@@ -310,6 +310,80 @@ header .menu-item{
   max-width: 100%;
 }
 
+.journal-entry {
+  color: #4b5563;
+  font-size: 1rem;
+  line-height: 30.4px;
+}
+
+.journal-entry p {
+  margin-bottom: 1rem;
+  color: #4b5563;
+  line-height: 30.4px;
+}
+
+.journal-entry h2,
+.journal-entry h3,
+.journal-entry h4 {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  color: #0f2138;
+  font-family: "Playfair Display", ui-serif, Georgia, serif;
+  font-weight: 400;
+}
+
+.journal-entry h2 {
+  font-size: 28px;
+  line-height: 42px;
+}
+
+.journal-entry blockquote {
+  margin: 1.5rem 0;
+  border-left: 3px solid #c9a661;
+  padding-left: 27px;
+  color: #3c4f68;
+  font-family: "Playfair Display", ui-serif, Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.journal-entry blockquote p {
+  margin-bottom: 0;
+  color: #3c4f68;
+  font-family: "Playfair Display", ui-serif, Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+  line-height: 30px;
+}
+
+.journal-entry ul {
+  margin-bottom: 1rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+.journal-entry ul li {
+  position: relative;
+  margin-top: 0.6rem;
+  padding-left: 28px;
+  line-height: 24px;
+}
+
+.journal-entry ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 11.2px;
+  height: 8px;
+  background-image: url("../images/journal-check.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 11.2px 8px;
+}
+
 .entry-content .iframe-contain {
   position: relative;
   width: 100vw;

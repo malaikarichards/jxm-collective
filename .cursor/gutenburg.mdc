@@ -1,0 +1,8 @@
+---
+description: Rules for generating WordPress Gutenberg block markup and patterns
+globs: ["**/*.php", "**/*.html"]
+---
+- Always output valid WordPress Gutenberg block grammar using `<!-- wp:... -->` comment delimiters.
+- Prefer core WordPress blocks (`wp:group`, `wp:columns`, `wp:column`, `wp:cover`, `wp:heading`, `wp:paragraph`, `wp:buttons`, `wp:button`, `wp:image`) over raw `wp:html` blocks unless custom JS/SVG is strictly required.
+- Use `theme.json` preset slugs for colors, font sizes, and spacing rather than hardcoded inline hex codes or pixel values where possible.
+- Wrap page layouts as registered Block Patterns inside `/patterns/` with standard WordPress pattern file headers (`Title`, `Slug`, `Categories`).
